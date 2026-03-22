@@ -64,6 +64,7 @@ if __name__ == "__main__":
     parser.add_argument("--download_mode", type=str, default="last_checkpoint", choices=["last_checkpoint", "all_checkpoints"], help="Download mode. `last_checkpoint downloads only the last checkpoint, all_checkpoints downloads all checkpoints")
     parser.add_argument("--download_top", type=int, default=-1, help="Download top-k models according to imagenet1k zero-shot accuracy. By default, download all models")
     parser.add_argument("--output_folder", type=str, default="download", help="Output folder")
+    parser.add_argument("--dry", action="store_true", help="If True, only show url names")
     args = parser.parse_args()
 
     cache_dir = os.path.join(args.output_folder, "cache")
@@ -110,8 +111,9 @@ if __name__ == "__main__":
             raise ValueError("Invalid download mode")
 
         print(f"Downloading {row.full_name} with ImageNet-1k zero-shot accuracy {row.acc1:.3f}")
-        download_checkpoints(folder=row.full_name, files=files, output_folder=args.output_folder)
-        os.symlink(
-            os.path.abspath(os.path.join(args.output_folder, row.full_name, f"epoch_{row.total_epochs}.pt")), 
-            os.path.abspath(os.path.join(args.output_folder, row.full_name, "epoch_latest.pt"))
-        )
+        if not args.dry:
+            download_checkpoints(folder=row.full_name, files=files, output_folder=args.output_folder)
+            os.symlink(
+              os.path.abspath(os.path.join(args.output_folder, row.full_name, f"epoch_{row.total_epochs}.pt")), 
+              os.path.abspath(os.path.join(args.output_folder, row.full_name, "epoch_latest.pt"))
+            )
