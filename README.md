@@ -162,15 +162,16 @@ print(open_clip.decode(generated[0]).split("<end_of_text>")[0].replace("<start_o
 
 ## Citation
 
-If you find this work helpful, please cite our paper:
+If you find this work helpful, please cite our paper (NeurIPS, 2025):
 
 ```bibtex
-@article{nezhurina2025scaling,
-  title={Scaling Laws for Robust Comparison of Open Foundation Language-Vision Models and Datasets},
-  author={Nezhurina, Marianna and Porian, Tomer and Pucceti, Giovanni and Kerssies, Tommie and Beaumont, Romain and Cherti, Mehdi and Jitsev, Jenia},
-  journal={arXiv:2506.04598},
-  url={https://arxiv.org/abs/2506.04598},
-  year={2025}
+@inproceedings{
+nezhurina2026scaling,
+title={Scaling Laws for Robust Comparison of Open Foundation Language-Vision Models and Datasets},
+author={Marianna Nezhurina and Tomer Porian and Giovanni Puccetti and Tommie Kerssies and Romain Beaumont and Mehdi Cherti and Jenia Jitsev},
+booktitle={The Thirty-ninth Annual Conference on Neural Information Processing Systems},
+year={2025},
+url={https://openreview.net/forum?id=cWnZLIdeKn}
 }
 ```
 
